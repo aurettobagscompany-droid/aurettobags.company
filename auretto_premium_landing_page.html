@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auretto Bags & Company - Premium Denim Bags</title>
+    
+    <!-- Google Fonts: Playfair Display & Urbanist -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons & Tailwind CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandCream: '#FAF8F5',
+                        brandCreamDark: '#F3EFE9',
+                        brandGold: '#C5A880',
+                        brandNavy: '#1A2530',
+                        brandSlate: '#555E68',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Urbanist', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Premium Background Ornaments */
+        .gold-border-decor {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: #C5A880;
+            border-style: solid;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* Smooth Scale Transition for Images */
+        .img-zoom {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-zoom:hover {
+            transform: scale(1.05);
+        }
+
+        /* Float WA Button Animation */
+        .wa-float {
+            transition: all 0.3s ease;
+        }
+        .wa-float:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+        }
+
+        /* Image Fade Transition on Selector Change */
+        .fade-img {
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        /* Fade-in Animation on Scroll / Page Load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-brandCream font-sans text-brandNavy overflow-x-hidden">
+
+    <!-- ==========================================
+         NAVBAR SECTION
+         ========================================== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6 px-6 md:px-16 flex justify-between items-center bg-transparent">
+        <a href="#" class="font-serif text-2xl font-bold tracking-wider text-brandNavy">
+            AURETTO<span class="text-brandGold">.</span>
+        </a>
+        <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-widest text-brandNavy">
+            <a href="#home" class="hover:text-brandGold transition-colors">Home</a>
+            <a href="#product" class="hover:text-brandGold transition-colors">Product</a>
+            <a href="#features" class="hover:text-brandGold transition-colors">Features</a>
+            <a href="#faq" class="hover:text-brandGold transition-colors">FAQ</a>
+        </div>
+        <a href="#product" class="bg-brandNavy text-brandCream hover:bg-brandGold hover:text-brandNavy transition-all duration-300 px-6 py-2.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-md">
+            Shop Now
+        </a>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 px-6 md:px-16 overflow-hidden bg-brandCream">
+        <!-- Abstract background decoration to prevent cream from feeling flat -->
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-brandGold/5 rounded-full filter blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-72 h-72 bg-brandNavy/5 rounded-full filter blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative py-12 animate-fade-in-up">
+            
+            <!-- Hero Left: Text Content -->
+            <div class="lg:col-span-6 space-y-6 z-10">
+                <p class="text-brandGold font-serif italic text-xl md:text-2xl tracking-wide">Made for Every Journey.</p>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight text-brandNavy">
+                    Carry More,<br>
+                    <span class="text-brandGold italic font-normal">Carry Better.</span>
+                </h1>
+                <p class="text-brandSlate text-lg md:text-xl max-w-lg leading-relaxed font-medium">
+                    Premium Denim Bag designed for your everyday lifestyle. Kombinasi sempurna kekuatan bahan denim premium dan estetika gaya kasual berkelas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#product" class="bg-brandGold text-brandNavy hover:bg-brandNavy hover:text-brandCream text-center transition-all duration-300 px-8 py-4 rounded-xl font-bold tracking-wider uppercase shadow-lg">
+                        Shop Now
+                    </a>
+                    <a href="#product" class="border-2 border-brandNavy/20 hover:border-brandGold hover:text-brandGold text-center transition-all duration-300 px-8 py-4 rounded-xl font-bold tracking-wider uppercase">
+                        Explore Colors
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Image with Ornaments -->
+            <div class="lg:col-span-6 flex justify-center items-center relative">
+                <!-- Gold Corner Decorations -->
+                <div class="gold-border-decor -top-4 -left-4 border-t-2 border-l-2"></div>
+                <div class="gold-border-decor -top-4 -right-4 border-t-2 border-r-2"></div>
+                <div class="gold-border-decor -bottom-4 -left-4 border-b-2 border-l-2"></div>
+                <div class="gold-border-decor -bottom-4 -right-4 border-b-2 border-r-2"></div>
+                
+                <!-- Main Hero Image Frame -->
+                <div class="w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-brandGold/20 bg-white p-3">
+                    <div class="rounded-xl overflow-hidden aspect-square relative group">
+                        <!-- Foto gantungan 3 warna sebagai pembuka yang megah -->
+                        <img id="heroImage" src="https://i.ibb.co.com/TMpwTKF4/IMG-6292-JPG.jpg" alt="Auretto Denim Bags Collection" class="w-full h-full object-cover img-zoom cursor-pointer" onclick="openLightbox(this.src)">
+                        <div class="absolute inset-0 bg-brandNavy/5 group-hover:bg-transparent transition-colors duration-300"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STATS SECTION (Premium Validation)
+         ========================================== -->
+    <section class="py-16 bg-brandCreamDark border-y border-brandGold/10 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl border border-brandGold/10 text-center shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                <div class="absolute top-0 left-0 w-full h-1 bg-brandGold"></div>
+                <div class="text-brandGold text-4xl mb-2"><i class="fa-solid fa-star"></i></div>
+                <h3 class="text-3xl font-serif font-bold text-brandNavy">4.9 / 5</h3>
+                <p class="text-brandSlate font-semibold uppercase tracking-wider text-sm mt-1">Customer Rating</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl border border-brandGold/10 text-center shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                <div class="absolute top-0 left-0 w-full h-1 bg-brandNavy"></div>
+                <div class="text-brandNavy text-4xl mb-2"><i class="fa-solid fa-box-open"></i></div>
+                <h3 class="text-3xl font-serif font-bold text-brandNavy">500+</h3>
+                <p class="text-brandSlate font-semibold uppercase tracking-wider text-sm mt-1">Orders Fulfilled</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl border border-brandGold/10 text-center shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                <div class="absolute top-0 left-0 w-full h-1 bg-brandGold"></div>
+                <div class="text-brandGold text-4xl mb-2"><i class="fa-solid fa-face-smile"></i></div>
+                <h3 class="text-3xl font-serif font-bold text-brandNavy">98%</h3>
+                <p class="text-brandSlate font-semibold uppercase tracking-wider text-sm mt-1">Customer Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PRODUCT SECTION & INTERACTIVE COLOR SELECTOR
+         ========================================= -->
+    <section id="product" class="py-24 px-6 md:px-16 bg-brandCream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="text-brandGold font-serif italic text-lg">Your Signature Look</p>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2">Auretto Denim Bag</h2>
+                <div class="w-16 h-0.5 bg-brandGold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left: Interactive Gallery with Zoom functionality -->
+                <div class="lg:col-span-6 flex flex-col items-center relative">
+                    <!-- Corner ornaments for product picture -->
+                    <div class="gold-border-decor -top-4 -left-4 border-t-2 border-l-2"></div>
+                    <div class="gold-border-decor -top-4 -right-4 border-t-2 border-r-2"></div>
+                    <div class="gold-border-decor -bottom-4 -left-4 border-b-2 border-l-2"></div>
+                    <div class="gold-border-decor -bottom-4 -right-4 border-b-2 border-r-2"></div>
+                    
+                    <div class="w-full bg-white rounded-2xl p-4 shadow-xl border border-brandGold/15">
+                        <div class="rounded-xl overflow-hidden aspect-square bg-brandCreamDark relative">
+                            <!-- Main gallery image, changes dynamically on selection -->
+                            <img id="mainProductImage" src="https://i.ibb.co.com/bj5fZVqM/IMG-6295-JPG.jpg" alt="Auretto Denim Bag Washed Black" class="fade-img w-full h-full object-cover img-zoom cursor-zoom-in" onclick="openLightbox(this.src)">
+                            <div class="absolute bottom-4 right-4 bg-brandNavy/75 text-brandCream text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 backdrop-blur-sm">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Product Specifications & Color Selector -->
+                <div class="lg:col-span-6 space-y-8 lg:pl-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-brandGold mb-2">
+                            <div class="flex">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-brandNavy font-semibold text-sm">4.9 (500+ Reviews)</span>
+                        </div>
+                        <h3 class="text-3xl md:text-4xl font-serif font-bold text-brandNavy">Rp149.000</h3>
+                    </div>
+
+                    <!-- Color Selector Dots and Info -->
+                    <div class="p-6 bg-white rounded-2xl border border-brandGold/15 space-y-4">
+                        <p class="font-bold text-sm uppercase tracking-wider text-brandNavy">
+                            Pilih Warna: <span id="colorNameDisplay" class="text-brandGold font-serif italic normal-case ml-1">Washed Black Denim</span>
+                        </p>
+                        
+                        <div class="flex gap-4">
+                            <!-- Washed Black (Default Active) -->
+                            <button onclick="selectColor('Washed Black')" id="btn-black" class="w-12 h-12 rounded-full bg-[#2B2B2A] border-4 border-brandGold flex items-center justify-center text-white transition-all transform hover:scale-105 shadow-md">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </button>
+                            <!-- Sky Blue -->
+                            <button onclick="selectColor('Sky Blue')" id="btn-sky" class="w-12 h-12 rounded-full bg-[#8CA4D4] border-4 border-transparent flex items-center justify-center text-white transition-all transform hover:scale-105 shadow-md">
+                                <i class="fa-solid fa-check text-xs hidden"></i>
+                            </button>
+                            <!-- Dark Blue -->
+                            <button onclick="selectColor('Dark Blue')" id="btn-dark" class="w-12 h-12 rounded-full bg-[#1A335E] border-4 border-transparent flex items-center justify-center text-white transition-all transform hover:scale-105 shadow-md">
+                                <i class="fa-solid fa-check text-xs hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bullet Checklist Features -->
+                    <div class="space-y-3">
+                        <p class="font-bold text-sm uppercase tracking-wider text-brandNavy mb-1">Keunggulan Produk:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-3 text-brandSlate">
+                                <span class="w-6 h-6 rounded-full bg-brandGold/10 text-brandGold flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-medium text-base">Premium Denim Fabric</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-brandSlate">
+                                <span class="w-6 h-6 rounded-full bg-brandGold/10 text-brandGold flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-medium text-base">Adjustable Shoulder Strap</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-brandSlate">
+                                <span class="w-6 h-6 rounded-full bg-brandGold/10 text-brandGold flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-medium text-base">Spacious Storage Capacity</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-brandSlate">
+                                <span class="w-6 h-6 rounded-full bg-brandGold/10 text-brandGold flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-medium text-base">Reinforced Heavy Stitching</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-brandSlate">
+                                <span class="w-6 h-6 rounded-full bg-brandGold/10 text-brandGold flex items-center justify-center text-sm"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-medium text-base">Multi Pocket Organizers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button with WhatsApp Link -->
+                    <div>
+                        <a id="buyNowButton" href="#" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brandNavy text-brandCream hover:bg-brandGold hover:text-brandNavy transition-all duration-300 px-10 py-5 rounded-2xl font-bold tracking-wider uppercase shadow-xl text-center">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Beli Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FEATURES SECTION
+         ========================================== -->
+    <section id="features" class="py-24 px-6 md:px-16 bg-brandCreamDark border-y border-brandGold/15 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="text-brandGold font-serif italic text-lg">Exquisite Craftsmanship</p>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2">Designed for Durability</h2>
+                <div class="w-16 h-0.5 bg-brandGold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-brandGold/10 shadow-sm space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-brandGold/10 text-brandGold flex items-center justify-center text-xl"><i class="fa-solid fa-gem"></i></div>
+                    <h3 class="text-xl font-bold text-brandNavy font-serif">Premium Denim Fabric</h3>
+                    <p class="text-brandSlate text-sm leading-relaxed">Bahan katun denim cuci (washed denim) pilihan tebal yang kuat, namun tetap bertekstur lembut dan berkarakter.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-brandGold/10 shadow-sm space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-brandGold/10 text-brandGold flex items-center justify-center text-xl"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <h3 class="text-xl font-bold text-brandNavy font-serif">Spacious Interior</h3>
+                    <p class="text-brandSlate text-sm leading-relaxed">Kapasitas penyimpanan ekstra luas, sangat praktis untuk membawa botol minum, payung kecil, buku kuliah, hingga tablet.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-brandGold/10 shadow-sm space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-brandGold/10 text-brandGold flex items-center justify-center text-xl"><i class="fa-solid fa-laptop"></i></div>
+                    <h3 class="text-xl font-bold text-brandNavy font-serif">Fits Daily Essentials</h3>
+                    <p class="text-brandSlate text-sm leading-relaxed">Dirancang fungsional untuk memudahkan penataan gadget, kunci, dompet, dan kosmetik kecil secara praktis.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-2xl border border-brandGold/10 shadow-sm space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-brandGold/10 text-brandGold flex items-center justify-center text-xl"><i class="fa-solid fa-scissors"></i></div>
+                    <h3 class="text-xl font-bold text-brandNavy font-serif">Strong Stitching</h3>
+                    <p class="text-brandSlate text-sm leading-relaxed">Setiap bagian jahit sambungan tas diperkuat dengan benang jahit berat berlapis untuk menahan beban harian maksimal tanpa robek.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-white p-8 rounded-2xl border border-brandGold/10 shadow-sm space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-brandGold/10 text-brandGold flex items-center justify-center text-xl"><i class="fa-solid fa-soap"></i></div>
+                    <h3 class="text-xl font-bold text-brandNavy font-serif">Easy to Clean</h3>
+                    <p class="text-brandSlate text-sm leading-relaxed">Perawatan denim yang sangat praktis, cukup dicuci dengan tangan secara lembut untuk menjaga kualitas warna abadi.</p>
+                </div>
+                <!-- Feature 6 (Shipping Info) -->
+                <div class="bg-brandNavy text-brandCream p-8 rounded-2xl shadow-md space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brandGold text-2xl mb-2"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3 class="text-xl font-bold font-serif text-brandGold">Worldwide Delivery</h3>
+                        <p class="text-brandCream/80 text-sm mt-1">Kami melayani pengiriman aman ke seluruh Indonesia. Tidak melayani opsi pembayaran COD.</p>
+                    </div>
+                    <div class="border-t border-brandCream/10 pt-4 text-xs tracking-wider uppercase text-brandGold font-bold">
+                        ❌ NO COD SYSTEM AT ALL
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ SECTION
+         ========================================== -->
+    <section id="faq" class="py-24 px-6 md:px-16 bg-brandCream">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-brandGold font-serif italic text-lg">Got Questions?</p>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2">Frequently Asked Questions</h2>
+                <div class="w-16 h-0.5 bg-brandGold mx-auto mt-4"></div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-brandGold/15 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(1)" class="w-full p-6 text-left flex justify-between items-center hover:bg-brandCreamDark/30 transition-colors">
+                        <span class="font-bold text-lg text-brandNavy">Apakah bisa COD (Bayar di Tempat)?</span>
+                        <span id="faq-icon-1" class="text-brandGold transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-brandSlate border-t border-brandCreamDark leading-relaxed">
+                            Mohon maaf, saat ini Auretto tidak melayani opsi pembayaran COD demi kenyamanan, kepastian pemesanan, dan keamanan kurir pengiriman.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-brandGold/15 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(2)" class="w-full p-6 text-left flex justify-between items-center hover:bg-brandCreamDark/30 transition-colors">
+                        <span class="font-bold text-lg text-brandNavy">Berapa lama estimasi waktu pengirimannya?</span>
+                        <span id="faq-icon-2" class="text-brandGold transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-brandSlate border-t border-brandCreamDark leading-relaxed">
+                            Estimasi waktu pengiriman adalah 1–3 hari kerja untuk wilayah Jabodetabek, dan 2–7 hari kerja untuk kota-kota luar wilayah tersebut (tergantung pilihan ekspedisi kurir yang digunakan).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-brandGold/15 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(3)" class="w-full p-6 text-left flex justify-between items-center hover:bg-brandCreamDark/30 transition-colors">
+                        <span class="font-bold text-lg text-brandNavy">Apakah panjang tali tas (shoulder strap) bisa disesuaikan?</span>
+                        <span id="faq-icon-3" class="text-brandGold transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div id="faq-ans-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-brandSlate border-t border-brandCreamDark leading-relaxed">
+                            Ya, strap bahu tas kami dilengkapi dengan gesper logam khusus berkualitas tinggi yang memudahkan Anda mengatur panjang tali sesuai kenyamanan pemakaian Anda.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER SECTION
+         ========================================== -->
+    <footer class="bg-brandNavy text-brandCream pt-16 pb-8 px-6 md:px-16 border-t border-brandGold/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-brandCream/10">
+            <div class="md:col-span-6 space-y-4">
+                <h3 class="font-serif text-3xl font-bold tracking-wider text-brandCream">AURETTO<span class="text-brandGold">.</span></h3>
+                <p class="text-brandCream/70 max-w-sm text-sm leading-relaxed">
+                    Premium Denim Bag designed for your everyday lifestyle. Rasakan kebebasan beraktivitas dengan gaya denim kasual premium kami.
+                </p>
+            </div>
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-brandGold uppercase tracking-widest text-sm font-bold">Instagram</h4>
+                <a href="https://instagram.com/aurettobags.company" target="_blank" class="flex items-center gap-2 text-brandCream/80 hover:text-brandGold transition-colors text-base font-semibold">
+                    <i class="fa-brands fa-instagram text-lg"></i> @aurettobags.company
+                </a>
+            </div>
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-brandGold uppercase tracking-widest text-sm font-bold">WhatsApp Admin</h4>
+                <a href="https://wa.me/6285129790519" class="flex items-center gap-2 text-brandCream/80 hover:text-brandGold transition-colors text-base font-semibold">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> 0851-2979-0519
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-brandCream/50 gap-4">
+            <p>&copy; 2026 Auretto Bags & Company. All Rights Reserved.</p>
+            <p>Made with love for Auretto Customer 👜💖</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         LIGHTBOX / PHOTO MODAL DETAILED VIEW
+         ========================================== -->
+    <div id="lightbox" class="fixed inset-0 bg-brandNavy/95 z-50 hidden flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-brandCream hover:text-brandGold text-4xl" onclick="closeLightbox()">&times;</button>
+        <img id="lightboxImg" src="" alt="Zoomed Product view" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain border border-brandCream/10">
+    </div>
+
+    <!-- ==========================================
+         FLOATING WHATSAPP BUTTON (Bottom Right)
+         ========================================== -->
+    <a id="floatWaButton" href="#" target="_blank" class="wa-float fixed bottom-6 right-6 z-40 bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:bg-emerald-600 transition-all text-2xl">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==========================================
+         INTERACTIVE JAVASCRIPT
+         ========================================== -->
+    <script>
+        // =========================================================================
+        // 🌟 LIVE REGISTERED IMAGE DIRECT LINKS (100% WORKING HTTPS CLOUD) 🌟
+        // =========================================================================
+        const FOTO_HERO_GANTUNGAN = "https://i.ibb.co.com/TMpwTKF4/IMG-6292-JPG.jpg"; // Foto utama gantungan 3 warna
+        const FOTO_BLACK_DENIM     = "https://i.ibb.co.com/bj5fZVqM/IMG-6295-JPG.jpg"; // Foto Washed Black Denim
+        const FOTO_SKY_BLUE_DENIM  = "https://i.ibb.co.com/Q73Sbb2d/IMG-6299-JPG.jpg"; // Foto Sky Blue Denim
+        const FOTO_DARK_BLUE_DENIM = "https://i.ibb.co.com/W4Zmm1X2/IMG-6298-JPG.jpg"; // Foto Dark Blue Denim
+        // =========================================================================
+
+        // Initialize and set static live assets on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('heroImage').src = FOTO_HERO_GANTUNGAN;
+            document.getElementById('mainProductImage').src = FOTO_BLACK_DENIM;
+            selectColor('Washed Black'); // Trigger default active state logic on load
+        });
+
+        // Current Active Selection State
+        let activeColor = "Washed Black";
+
+        // Dynamic Color Selection Function
+        function selectColor(colorName) {
+            activeColor = colorName;
+            
+            // 1. Highlight Correct Button Dot Outline State
+            const btnBlack = document.getElementById('btn-black');
+            const btnSky = document.getElementById('btn-sky');
+            const btnDark = document.getElementById('btn-dark');
+
+            // Reset outline states & checks
+            [btnBlack, btnSky, btnDark].forEach(btn => {
+                btn.style.borderColor = 'transparent';
+                btn.querySelector('i').classList.add('hidden');
+            });
+
+            let currentPhotoUrl = "";
+
+            // Highlight chosen item and select matching color asset URL
+            if (colorName === 'Washed Black') {
+                btnBlack.style.borderColor = '#C5A880';
+                btnBlack.querySelector('i').classList.remove('hidden');
+                currentPhotoUrl = FOTO_BLACK_DENIM;
+            } else if (colorName === 'Sky Blue') {
+                btnSky.style.borderColor = '#C5A880';
+                btnSky.querySelector('i').classList.remove('hidden');
+                currentPhotoUrl = FOTO_SKY_BLUE_DENIM;
+            } else if (colorName === 'Dark Blue') {
+                btnDark.style.borderColor = '#C5A880';
+                btnDark.querySelector('i').classList.remove('hidden');
+                currentPhotoUrl = FOTO_DARK_BLUE_DENIM;
+            }
+
+            // 2. Update descriptive Color Name string on the panel
+            document.getElementById('colorNameDisplay').innerText = colorName + " Denim";
+
+            // 3. Smooth Fade Transition for image swaps
+            const mainImg = document.getElementById('mainProductImage');
+            mainImg.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainImg.src = currentPhotoUrl;
+                mainImg.alt = "Auretto Denim Bag " + colorName;
+                mainImg.style.opacity = '1';
+            }, 300);
+
+            // 4. Update Main Button WhatsApp Dynamic Text
+            const encodedTextMain = encodeURIComponent(`Halo Auretto! Saya ingin membeli Auretto Denim Bag warna ${colorName} Denim.`);
+            document.getElementById('buyNowButton').href = `https://wa.me/6285129790519?text=${encodedTextMain}`;
+
+            // 5. Update Floating WhatsApp Button Dynamic Text
+            const encodedTextFloat = encodeURIComponent(`Halo Auretto 👋 Saya ingin membeli Auretto Denim Bag warna ${colorName} Denim.`);
+            document.getElementById('floatWaButton').href = `https://wa.me/6285129790519?text=${encodedTextFloat}`;
+        }
+
+        // Lightbox Functions
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Freeze viewport scrolling
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = ''; // Release scrollbar lock
+        }
+
+        // Toggle Accordion FAQ
+        function toggleFaq(id) {
+            const faqAns = document.getElementById(`faq-ans-${id}`);
+            const faqIcon = document.getElementById(`faq-icon-${id}`);
+
+            if (faqAns.style.maxHeight === '0px' || !faqAns.style.maxHeight) {
+                faqAns.style.maxHeight = faqAns.scrollHeight + 'px';
+                faqIcon.style.transform = 'rotate(180deg)';
+            } else {
+                faqAns.style.maxHeight = '0px';
+                faqIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Sticky Navbar effect on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brandCream/90', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                navbar.classList.remove('py-6', 'bg-transparent');
+            } else {
+                navbar.classList.add('py-6', 'bg-transparent');
+                navbar.classList.remove('bg-brandCream/90', 'backdrop-blur-md', 'shadow-md', 'py-4');
+            }
+        });
+    </script>
+
+</body>
+</html>
